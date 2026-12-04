@@ -132,7 +132,6 @@
     var video = el('video', 'vin-scanner-video');
     video.setAttribute('playsinline', '');
     video.muted = true;
-    var frame = el('div', 'vin-scanner-frame');
     var hint = el('p', 'vin-scanner-hint', labels.hint);
     var bar = el('div', 'vin-scanner-bar');
     var torch = el('button', 'vin-scanner-torch', labels.torch);
@@ -143,7 +142,6 @@
     bar.appendChild(torch);
     bar.appendChild(cancel);
     overlay.appendChild(video);
-    overlay.appendChild(frame);
     overlay.appendChild(hint);
     overlay.appendChild(bar);
     document.body.appendChild(overlay);

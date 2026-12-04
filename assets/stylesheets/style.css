@@ -62,17 +62,6 @@ html.vin-scanner-open body { overflow: hidden; }
   block-size: 100%;
   object-fit: cover;
 }
-/* Where to put the barcode: a wide box in the middle, the rest dimmed */
-.vin-scanner-frame {
-  position: absolute;
-  inset-inline: 6%;
-  inset-block-start: 38%;
-  block-size: 24%;
-  border: 3px solid rgba(255, 255, 255, .9);
-  border-radius: 10px;
-  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .45);
-  pointer-events: none;
-}
 .vin-scanner-hint {
   position: relative;
   margin: 0 16px 12px;
