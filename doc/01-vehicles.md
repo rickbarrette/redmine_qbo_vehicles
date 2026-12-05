@@ -10,7 +10,7 @@ Each customer's vehicles are kept in Redmine, so a work order, estimate or invoi
 
 ## Adding a vehicle
 
-Each vehicle has exactly one profile, tied to its VIN, and belongs to one customer. Search for the VIN before adding it, so it isn't added twice ([Sales](sop:Sales#2.2%20Vehicle%20Profiling)).
+Search for the VIN first, so the same vehicle isn't added twice.
 
 1. Open the customer and click **New Vehicle**.
 2. Type the VIN, or tap **Scan VIN** and point the camera at the barcode on the driver's door jamb or the windshield sticker.
@@ -18,7 +18,7 @@ Each vehicle has exactly one profile, tied to its VIN, and belongs to one custom
 
 ### Adding one from the vehicle
 
-**Add by QR Code** on the customer page shows a QR code. Scan it with a phone that's signed in to Redmine, walk out to the vehicle and add it there with **Scan VIN**. With key tickets installed, the dialog can also print the code on an [intake form](doc:tickets/intake-forms).
+**Add by QR Code** on the customer page shows a QR code. Scan it with a phone that's signed in to Redmine, walk out to the vehicle and add it there with **Scan VIN**.
 
 ## A vehicle's page
 
