@@ -94,6 +94,22 @@ class VehiclePagesTest < Redmine::IntegrationTest
     assert_select "form[action=?]", "/customers/#{@customer.id}/vehicles/new"
   end
 
+  def test_customer_page_has_a_qr_code_to_add_a_vehicle
+    Role.find(1).add_permission!(:add_vehicles)
+    login_with(:view_customers)
+    get "/customers/#{@customer.id}"
+    assert_select 'input#vehicles-add-qr-button[type=button]'
+    assert_select '#vehicles-add-qr svg'
+    assert_select '#vehicles-add-qr a[href=?]',
+                  "http://www.example.com/vehicles/new?back_url=%2Fcustomers%2F#{@customer.id}&customer_id=#{@customer.id}"
+
+        # Only for users who may add vehicles
+    Role.find(1).remove_permission!(:add_vehicles)
+    get "/customers/#{@customer.id}"
+    assert_select '#vehicles-add-qr-button', 0
+    assert_select '#vehicles-add-qr', 0
+  end
+
   def test_customer_page_without_view_vehicles
     Role.find(1).remove_permission!(:view_vehicles)
     login_with(:view_customers)

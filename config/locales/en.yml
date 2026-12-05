@@ -14,6 +14,9 @@
 en:
   alert_no_customer: "Customer no longer exists, check for merged customers or deleted customers in QuickBooks Online."
   button_new_vehicle: "New Vehicle"
+  button_new_vehicle_qr: "Add by QR Code"
+  text_vehicle_add_qr: "Scan to add a vehicle for %{customer}"
+  label_vehicle_add_qr_link: "Or open the page here"
   field_vehicle: "Vehicle"
   field_vehicles: "Vehicles"
   field_vin: "VIN"

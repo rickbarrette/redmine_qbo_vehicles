@@ -1,0 +1,39 @@
+<%# The dialog with a QR code that opens the new-vehicle page for the customer on a phone (e.g. scan it at the
+    vehicle to read the VIN with the phone's camera). Saving there comes back to the customer's page. The QR code
+    is drawn here as SVG with rqrcode (Redmine's own gem, for two-factor sign-in). %>
+<% url = new_vehicle_url(customer_id: customer.id, back_url: customer_path(customer)) %>
+<div id="vehicles-add-qr" class="vehicles-add-qr" style="display: none;">
+  <div class="vehicles-add-qr-code" role="img" aria-label="<%= t(:text_vehicle_add_qr, customer: customer.name) %>">
+    <%= RQRCode::QRCode.new(url, level: :m).as_svg(module_size: 6, standalone: true, use_path: true, viewbox: true).html_safe %>
+  </div>
+  <p class="vehicles-add-qr-caption"><%= t(:text_vehicle_add_qr, customer: customer.name) %></p>
+  <p class="vehicles-add-qr-link"><%= link_to t(:label_vehicle_add_qr_link), url %></p>
+  <%# Other plugins' actions for this QR code, e.g. redmine_qbo_tickets' Print intake form (it prints this QR
+      code). Context: customer, url (the new-vehicle page the QR code opens). A link here closes the dialog. %>
+  <% actions = call_hook(:view_vehicles_add_qr_actions, customer: customer, url: url) %>
+  <% if actions.present? %>
+    <p class="vehicles-add-qr-actions"><%= actions %></p>
+  <% end %>
+</div>
+<%= javascript_tag do %>
+  $('#vehicles-add-qr-button').on('click', function () {
+    showModal('vehicles-add-qr', '340px', <%= raw t(:button_new_vehicle_qr).to_json %>);
+  });
+  // Another plugin's action takes over (e.g. its own dialog), so this one closes
+  $('#vehicles-add-qr').on('click', '.vehicles-add-qr-actions a', function () {
+    $('#vehicles-add-qr').dialog('close');
+  });
+<% end %>
+<style>
+  .vehicles-add-buttons { float: right; display: flex; gap: 6px; align-items: center; }
+  .vehicles-add-buttons form.vehicles-add-form { margin: 0; }
+  /* Looks like New Vehicle beside it (Redmine styles only submit buttons) */
+  .vehicles-add-buttons input[type="button"] { -webkit-appearance: button; cursor: pointer; background-color: var(--oc-white, #fff); block-size: 28px;
+    transition: background-color 100ms linear; }
+  .vehicles-add-buttons input[type="button"]:hover { background-color: var(--oc-gray-2, #e9ecef); }
+  .vehicles-add-qr { text-align: center; }
+  .vehicles-add-qr-code svg { width: 260px; height: 260px; display: block; margin: 8px auto; background: #fff; padding: 8px; box-sizing: content-box; }
+  .vehicles-add-qr-caption { margin: 6px 0 2px; font-weight: 600; }
+  .vehicles-add-qr-link { margin: 0; font-size: .9em; }
+  .vehicles-add-qr-actions { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #e3e5e8; }
+</style>
