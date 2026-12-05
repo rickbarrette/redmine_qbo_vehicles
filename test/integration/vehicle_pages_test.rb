@@ -186,7 +186,8 @@ class VehiclePagesTest < Redmine::IntegrationTest
     get '/customer_appointments/customer_options', params: { customer_id: @customer.id }
     assert_equal [@jeep.id], response.parsed_body['options']['appointment_vehicle_id'].map { |v| v['id'] }
 
-    get '/customer_appointments'
+    # The list shows upcoming appointments: look at it from before the appointment's date
+    travel_to(Time.utc(2026, 11, 20, 12)) { get '/customer_appointments' }
     assert_select 'td.vehicle a[href=?]', "/vehicles/#{@jeep.id}"
     get '/issues/calendar', params: { year: 2026, month: 11 }
     assert_select '.appointment-detail', text: /#{Regexp.escape(@jeep.name)}/
