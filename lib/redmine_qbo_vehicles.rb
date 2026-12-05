@@ -31,6 +31,7 @@ module RedmineQboVehicles
     Vehicles::Hooks::CustomerAppointmentShowHookListener
     Vehicles::Hooks::AppointmentVehicleHookListener
     Vehicles::Hooks::BillingHookListener
+    Vehicles::Hooks::DocsHookListener
 
     # If the SubtaskFieldCopier plugin is installed, register our fields
     if defined?(SubtaskFieldCopier)
