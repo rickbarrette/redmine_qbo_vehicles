@@ -10,6 +10,8 @@ Each customer's vehicles are kept in Redmine, so a work order, estimate or invoi
 
 ## Adding a vehicle
 
+Each vehicle has exactly one profile, tied to its VIN, and belongs to one customer. Search for the VIN before adding it, so it isn't added twice ([Sales](sop:Sales#2.2%20Vehicle%20Profiling)).
+
 1. Open the customer and click **New Vehicle**.
 2. Type the VIN, or tap **Scan VIN** and point the camera at the barcode on the driver's door jamb or the windshield sticker.
 3. Save. The year, make and model are looked up from the VIN.
