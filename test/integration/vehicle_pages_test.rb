@@ -37,6 +37,17 @@ class VehiclePagesTest < Redmine::IntegrationTest
     assert_select '.vehicle_notes .wiki', text: /Lift kit/
   end
 
+  def test_issue_list_with_vehicle_columns_grouped_by_make
+    login_with
+    get '/issues', params: { set_filter: 1, f: %w(status_id vehicle_make), op: { status_id: '*', vehicle_make: '*' },
+                             c: %w(subject vehicle.year vehicle.make vehicle.model), group_by: 'vehicle.make',
+                             sort: 'vehicle.year:desc' }
+    assert_response :success
+    assert_select 'tr.group span.name', text: 'Jeep'
+    assert_select 'td.vehicle-model', text: 'Wrangler'
+    assert_select '#add_filter_select option[value=vehicle_year]'
+  end
+
   def test_issue_pdf_has_the_vehicle
     login_with
     get '/issues/1.pdf'

@@ -24,6 +24,11 @@ module Vehicles
         def group_by_statement
           sortable
         end
+
+        # The issue's group (QueryColumn's default sends the column name, "vehicle.make", to the issue)
+        def group_value(object)
+          value_object(object)
+        end
       end
 
       VEHICLE_COLUMNS = { year: :field_vehicle_year, make: :field_vehicle_make, model: :field_vehicle_model }.freeze
