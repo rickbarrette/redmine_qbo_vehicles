@@ -27,6 +27,11 @@ class Vehicle < ApplicationRecord
                 :description => Proc.new {|o| "#{o.vin} - #{o.customer}"},
                 :datetime => Proc.new {|o| o.updated_at || o.created_at}
 
+  # Vehicles are global: anyone with view_vehicles may see them (issue list columns ask this)
+  def visible?(user = User.current)
+    user.allowed_to?(:view_vehicles, nil, global: true)
+  end
+
   def estimates
     issues.includes(:estimate).flat_map(&:estimate).uniq.compact
   end

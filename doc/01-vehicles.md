@@ -24,6 +24,10 @@ Search for the VIN first, so the same vehicle isn't added twice.
 
 The vehicle's page lists its estimates, invoices and work orders, so its service history is in one place.
 
+## Finding issues by vehicle
+
+On the issues list, add the **Vehicle year**, **Vehicle make** or **Vehicle model** filter to list issues for some vehicles only, such as Jeep Wranglers from 2007 to 2018. **Is not** and **none** also list issues with no vehicle. The same three can be added as columns, to sort or group the list by them. Save the list as a query to use it again.
+
 ## Scanning tips
 
 * Scanning needs the camera, so Redmine has to be opened over **https**.
