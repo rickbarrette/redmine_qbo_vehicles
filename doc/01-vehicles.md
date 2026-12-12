@@ -10,7 +10,8 @@ Each customer's vehicles are kept in Redmine, so a work order, estimate or invoi
 
 ## Adding a vehicle
 
-Search for the VIN first, so the same vehicle isn't added twice.
+> [!IMPORTANT]
+> Search for the VIN first, so the same vehicle isn't added twice.
 
 1. Open the customer and click **New Vehicle**.
 2. Type the VIN, or tap **Scan VIN** and point the camera at the barcode on the driver's door jamb or the windshield sticker.
