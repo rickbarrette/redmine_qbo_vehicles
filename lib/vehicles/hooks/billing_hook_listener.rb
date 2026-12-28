@@ -57,6 +57,12 @@ module Vehicles
         defaults
       end
 
+      # An estimate started from an issue: the vehicle is its first line
+      def qbo_issue_estimate_lines(context = {})
+        issue = context[:issue]
+        issue.vehicle&.to_s if issue.respond_to?(:vehicle)
+      end
+
       # redmine_qbo_calendar's Add appointment link on an estimate: the customer's vehicle with the estimate's VIN
       def qbo_calendar_appointment_params(context = {})
         vin = QboFields.vin_field

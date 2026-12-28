@@ -68,6 +68,17 @@ class BillingHookListenerTest < ActiveSupport::TestCase
     assert_equal '84300', @hook.qbo_billing_field_defaults(issues: [@issue1, @issue2])['3']
   end
 
+  def test_estimate_from_an_issue_starts_with_its_vehicle
+    assert_equal @jeep.to_s, @hook.qbo_issue_estimate_lines(issue: @issue1)
+    assert_nil @hook.qbo_issue_estimate_lines(issue: @issue2)
+
+    set_mileage(@issue1, mileage_field, '84250')
+    form = RedmineQboBilling::EstimateWriter.issue_form(@issue1, user: User.find(1))
+    assert_equal @jeep.to_s, form.lines.first.description
+    assert form.lines.first.description_only?
+    assert_equal [VIN, '84250'], form.custom_fields.values_at('2', '3')
+  end
+
   def test_no_vin_default_when_the_issues_have_different_vehicles
     @issue2.update_columns(vehicle_id: @ford.id)
     assert_equal({}, @hook.qbo_billing_field_defaults(issues: [@issue1, @issue2]))
