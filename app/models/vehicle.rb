@@ -134,6 +134,9 @@ class Vehicle < ApplicationRecord
   # Override the defult redmine seach method to rank results by id
   def self.search_result_ranks_and_ids(tokens, user, project = nil, options = {})
     return {} if tokens.blank?
+    # Redmine's search doesn't check permissions for a registered type
+    return {} unless (user || User.current).allowed_to?(:view_vehicles, nil, global: true)
+
     scope = self.all
     tokens.each do |token|
       scope = scope.search(token)

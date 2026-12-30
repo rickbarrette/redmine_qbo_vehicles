@@ -269,4 +269,13 @@ class VehiclesControllerTest < Redmine::IntegrationTest
     get '/my/page'
     assert_select '#top-menu a.vehicles', count: 0
   end
+
+  def test_search_needs_view_vehicles
+    get '/search', params: { q: 'jeep', vehicles: '1' }
+    assert_select 'input[name=vehicles]', 0
+    assert_empty Vehicle.search_result_ranks_and_ids(['a'], User.anonymous)
+    log_user('admin', 'admin')
+    get '/search', params: { q: 'jeep', vehicles: '1' }
+    assert_select 'input[name=vehicles]'
+  end
 end

@@ -27,7 +27,7 @@ module Vehicles
         # Just the vehicle: saving the whole appointment would re-check its date and hours
         appointment.update_columns(vehicle_id: vehicle.id)
         if (controller = context[:controller])
-          controller.flash[:notice] = I18n.t(:notice_vehicle_added_to_appointment, vehicle: vehicle.to_s)
+          controller.flash[:notice] = ERB::Util.h(I18n.t(:notice_vehicle_added_to_appointment, vehicle: vehicle.to_s))
         end
         Rails.logger.info "[Vehicles] Vehicle ##{vehicle.id} set on appointment ##{appointment.id}"
       rescue StandardError => e

@@ -14,6 +14,7 @@ module RedmineQboVehicles
     Customer.prepend Vehicles::Patches::CustomerPatch
     IssuesHelper.prepend Vehicles::Patches::IssuesHelperPatch
     IssueQuery.prepend Vehicles::Patches::IssueQueryPatch
+    Redmine::Search.singleton_class.prepend Vehicles::Patches::SearchTypesPatch
     # redmine_qbo_calendar loads first (plugins load by name), so it's registered by now
     if Redmine::Plugin.installed?(:redmine_qbo_calendar)
       CustomerAppointment.prepend Vehicles::Patches::CustomerAppointmentPatch
