@@ -8,6 +8,8 @@ Each customer's vehicles are kept in Redmine, so a work order, estimate or invoi
 
 **Scan VIN** next to the search box uses the phone's camera to read a VIN barcode and find the vehicle.
 
+Redmine's own search (top right) finds vehicles too, if you're allowed to view them.
+
 ## Adding a vehicle
 
 > [!IMPORTANT]
