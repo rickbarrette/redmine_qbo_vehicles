@@ -77,3 +77,4 @@ en:
   text_scan_vin_denied: "The camera is blocked. Allow camera access for this site in the browser's settings, then try again."
   text_scan_vin_no_camera: No camera was found.
   text_scan_vin_failed: "The camera couldn't be started."
+  label_wiki_macro_issue_vehicle: "This issue's vehicle"

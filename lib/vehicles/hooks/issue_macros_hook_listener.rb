@@ -17,6 +17,11 @@ module Vehicles
         vehicle = context[:issue]&.vehicle
         vehicle ? { 'vehicle' => vehicle.to_s } : {}
       end
+
+      # In the wiki toolbar's Insert menu (redmine_qbo's WikiMacros)
+      def qbo_wiki_macros(_context = {})
+        { label: I18n.t(:label_wiki_macro_issue_vehicle), before: '{{vehicle}}', fields: 'issue' }
+      end
     end
   end
 end
