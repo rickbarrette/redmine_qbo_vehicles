@@ -303,16 +303,17 @@ class VehiclePagesTest < Redmine::IntegrationTest
     get "/vehicles/#{@jeep.id}"
     assert_select 'a.qbo-ticket-intake-link', 0
 
-    printer = LabelPrinter.new(name: 'Front desk', kind: 'receipt')
-    printer.generate_token
-    printer.save!
+    agent = PrintAgent.new(name: 'Front desk')
+    agent.generate_token
+    agent.save!
+    agent.agent_printers.create!(name: 'Front desk', kind: 'receipt')
     login_with(:print_key_tickets)
     get "/vehicles/#{@jeep.id}"
     assert_response :success
     assert_select 'a.qbo-ticket-intake-link[href=?]',
                   "/intake_tickets/new?customer_id=#{@customer.id}&vehicle_id=#{@jeep.id}"
   ensure
-    LabelPrinter.where(name: 'Front desk').delete_all if defined?(LabelPrinter)
+    [AgentPrinter, PrintAgent].each { |model| model.where(name: 'Front desk').delete_all } if defined?(PrintAgent)
     Role.find(1).remove_permission!(:print_key_tickets)
   end
 end
